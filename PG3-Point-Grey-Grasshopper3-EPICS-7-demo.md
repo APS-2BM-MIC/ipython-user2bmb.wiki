@@ -132,6 +132,21 @@ but we won't show that here.
 A simple ipython profile was created to show a simple BlueSky  
 configuration for the PG3 detector.
 
+### configuration in ipython:
+
+see file: [`25-PG3-grasshopper.py`](https://github.com/APS-2BM-MIC/ipython-user2bmb/blob/master/profile_pg3_only/startup/25-PG3-grasshopper.py#L8)
+
+    class MyPointGreyDetector(SingleTrigger, AreaDetector):
+        """PointGrey Grasshopper3 detector as used by 2-BM-B tomography"""
+        
+        cam = ADComponent(PointGreyDetectorCam, "cam1:")
+        image = ADComponent(ImagePlugin, "image1:")
+        hdf1 = ADComponent(HDF5Plugin, "HDF1:")
+
+    pg3_det = MyPointGreyDetector("2bmbPG3:",  name="pg3_det")
+
+### session
+
 Start our session:
 
     user2bmb@lyra ~/ioc/2bmbPG3 $ use_bluesky.sh pg3_only
